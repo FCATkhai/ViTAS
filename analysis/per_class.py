@@ -36,7 +36,7 @@ CFG = {"bilstm": "bilstm-crf_ConvNeXtV2_visual+text",
 FOLDS = [0, 1, 2, 3, 4]
 SHORT_S = 5.0   # "short" predicted segment, seconds
 # categorical palette (fixed order; validated reference palette of the dataviz skill)
-PAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6"]
+PAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#333333", "#6250d6"]
 INK, MUTED = "#0b0b0b", "#52514e"
 
 
