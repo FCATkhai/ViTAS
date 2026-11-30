@@ -10,7 +10,7 @@ video-level cross-validation** protocol.
 | Repository | Contents |
 |---|---|
 | **GitHub** (this repo) | annotations, video list with URLs, folds, annotation guideline, code |
-| **Hugging Face** `HF_USER/ViTAS` (TODO link) | the same metadata plus ChunkFormer ASR transcripts, the hand-checked ASR reference, and frozen features at 2 FPS for five encoders and PhoBERT |
+| **Hugging Face** [FCATkhai/ViTAS](https://huggingface.co/datasets/FCATkhai/ViTAS) | the same metadata plus ChunkFormer ASR transcripts, the hand-checked ASR reference, and frozen features at 2 FPS for five encoders and PhoBERT |
 
 The videos themselves are **not redistributed**: they belong to their creators. `tools/download_videos.py`
 fetches them from the public URLs; 197 of the 200 URLs were available when the dataset was released.
@@ -88,7 +88,7 @@ Main dependencies: Python 3.10+, PyTorch, timm, transformers, decord, py_vncoren
   author    = {Nguyen, Phuoc-Khai and Huynh, Gia-Khuong and Tran-Nguyen, Minh-Thu},
   booktitle = {TAIMMA 2027},
   year      = {2027},
-  note      = {TODO: pages, publisher, DOI}
+  note      = {Under review}
 }
 ```
 
