@@ -69,7 +69,12 @@ accuracy (MoF), as in MS-TCN.
    to `MyDrive/LV/repair`, then run the notebooks in order on a GPU runtime. The notebooks write
    features, predictions and `runs_cv5.csv` to Drive.
    To skip steps 1–2 and the feature notebooks, use the features from Hugging Face.
-3. `python analysis/aggregate_results.py` rebuilds the result tables from `runs_cv5.csv`.
+3. `python analysis/aggregate_results.py` rebuilds the result tables from `runs_cv5.csv`. The
+   boundary columns of the sampling-rate table come from `analysis/fps_boundaries.csv`, which
+   `analysis/fps_boundaries.py` recomputes from the saved test predictions (`analysis/preds/`)
+   with a 2.0 s tolerance, a whole number of frames at 1, 2 and 5 FPS.
+4. `python analysis/narration_cues.py --transcripts <hf>/transcripts/chunkformer` counts how often
+   each step overlaps a transcript segment containing "nêm" (Sect. 6.4).
 
 Main dependencies: Python 3.10+, PyTorch, timm, transformers, decord, py_vncorenlp, ChunkFormer.
 

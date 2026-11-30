@@ -152,6 +152,23 @@ def main():
     for s in summary:
         fgroups[(s["model"], s["backbone"], s["modality"])].append(s)
     fgroups = {k: sorted(v, key=lambda s: float(s["fps"])) for k, v in fgroups.items() if len(v) > 1}
+    # Boundary P/R in the FPS table: the 2.5 s tolerance of runs_cv5.csv is not a whole number of
+    # frames at 1 and 5 FPS (effectively 2.0 s and 2.4 s), so use the equal 2.0 s tolerance
+    # recomputed from the saved predictions by fps_boundaries.py.
+    FPS_TOL_S = 2.0
+    bfile = os.path.join(HERE, "fps_boundaries.csv")
+    if fgroups and args.protocol == "v2_cv5" and os.path.exists(bfile):
+        brows = [r for r in csv.DictReader(open(bfile, encoding="utf8"))
+                 if r["eval_frames"] == args.eval_frames and float(r["tol_s"]) == FPS_TOL_S]
+        for (model, bb, mod), rs in fgroups.items():
+            if (model, bb, mod) != ("mstcn++", "ConvNeXtV2", "visual+text"):
+                continue
+            for s in rs:
+                for m in ("boundary_P", "boundary_R"):
+                    xs = [float(r[m]) for r in brows if float(r["fps"]) == float(s["fps"])]
+                    assert len(xs) == 5, (s["fps"], m, len(xs))
+                    s[f"{m}_mean"], s[f"{m}_std"] = st.mean(xs), st.stdev(xs)
+        print(f"FPS table: boundary P/R at an equal {FPS_TOL_S} s tolerance from {os.path.basename(bfile)}")
     if fgroups:
         fcols = cols + ["boundary_P", "boundary_R"]
         single = len(fgroups) == 1   # one configuration: named in the caption, no Model/Input columns
@@ -169,7 +186,8 @@ def main():
                 for c in fcols:
                     txt = f"{s[c + '_mean']:.2f}" if c == "OSR" else f"{s[c + '_mean']:.1f}"
                     std = f"{s[c + '_std']:.2f}" if c == "OSR" else f"{s[c + '_std']:.1f}"
-                    if abs(s[c + "_mean"] - bestg[c]) < 1e-9:
+                    best_txt = f"{bestg[c]:.2f}" if c == "OSR" else f"{bestg[c]:.1f}"
+                    if txt == best_txt:   # compare as printed, so ties after rounding are all bold
                         txt = r"\textbf{" + txt + "}"
                     cells.append(with_std(c, txt, std))
                 if s["modality"] == "visual+text":
