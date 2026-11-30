@@ -1,0 +1,18 @@
+ViTAS annotations, splits, annotation guideline, ASR transcripts, hand-checked ASR
+reference, and extracted features
+
+Copyright (c) 2026 Phuoc-Khai Nguyen, Gia-Khuong Huynh, Minh-Thu Tran-Nguyen
+
+Licensed under the Creative Commons Attribution-NonCommercial 4.0 International
+License (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You may share and adapt this material for non-commercial purposes, provided you give
+appropriate credit (cite the ViTAS paper), provide a link to the licence, and indicate
+if changes were made.
+
+The videos referenced by URL in data/videos.csv are NOT part of this material. They are
+owned by their creators and remain subject to their own copyright and to the terms of
+service of the platforms that host them. Transcripts and features are derived from
+those videos and are provided for non-commercial research only.
+
+Removal requests: npkhai2004@gmail.com

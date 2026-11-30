@@ -1,0 +1,12 @@
+videos/
+*.mp4
+*.wav
+*.pt
+*.npz
+*.ckpt
+__pycache__/
+.ipynb_checkpoints/
+analysis/preds/
+analysis/figures/
+asr/asr_compare_out/
+.env
