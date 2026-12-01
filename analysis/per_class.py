@@ -114,7 +114,15 @@ def main():
                 t = r"\textbf{" + t.split("$")[0] + "}$" + "$".join(t.split("$")[1:])
             cells.append(t)
         lines.append(f"{EN[k]} & {support[k]} & " + " & ".join(cells) + r" \\")
-    lines += [r"\midrule", "Macro avg. & & " + " & ".join(pm(f1[c].mean(1)) for c in CFG) + r" \\",
+    # macro row: bold the best mean as in the class rows (the caption says "best mean per row")
+    best_mac = max(f1[c].mean(1).mean() for c in CFG)
+    mac_cells = []
+    for c in CFG:
+        t = pm(f1[c].mean(1))
+        if abs(f1[c].mean(1).mean() - best_mac) < 1e-9:
+            t = r"\textbf{" + t.split("$")[0] + "}$" + "$".join(t.split("$")[1:])
+        mac_cells.append(t)
+    lines += [r"\midrule", "Macro avg. & & " + " & ".join(mac_cells) + r" \\",
               r"\bottomrule", r"\end{tabular}"]
     open(os.path.join(HERE, "table_per_class.tex"), "w", encoding="utf8").write("\n".join(lines) + "\n")
 
