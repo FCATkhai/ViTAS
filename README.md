@@ -1,7 +1,7 @@
-# ViTAS: Temporal Action Segmentation for Vietnamese Cooking Instruction Videos
+# ViTAS: A Multimodal Framework for Temporal Action Segmentation in Vietnamese Cooking Videos
 
-Code and annotations for the paper *ViTAS: Temporal Action Segmentation for Vietnamese Cooking
-Instruction Videos* (TAIMMA 2027).
+Code and annotations for the paper *ViTAS: A Multimodal Framework for Temporal Action
+Segmentation in Vietnamese Cooking Videos* (TAIMMA 2027).
 
 ViTAS has **200 Vietnamese cooking videos (10.6 h)** from YouTube and TikTok, annotated with
 **1,834 segments** in **seven recipe-independent step classes**, and a fixed **five-fold
@@ -89,7 +89,7 @@ Main dependencies: Python 3.10+, PyTorch, timm, transformers, decord, py_vncoren
 
 ```bibtex
 @inproceedings{nguyen2027vitas,
-  title     = {{ViTAS}: Temporal Action Segmentation for Vietnamese Cooking Instruction Videos},
+  title     = {{ViTAS}: A Multimodal Framework for Temporal Action Segmentation in Vietnamese Cooking Videos},
   author    = {Nguyen, Phuoc-Khai and Huynh, Gia-Khuong and Tran-Nguyen, Minh-Thu},
   booktitle = {TAIMMA 2027},
   year      = {2027},
